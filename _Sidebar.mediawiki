@@ -1,0 +1,15 @@
+* [[Home]]
+
+= How Tos =
+
+* [[How to do formatting|Formatting]]
+
+= Understanding game files =
+
+== Lists of things ==
+
+* [[Variables]]
+* [[Switches]]
+* [[Plugins]] (information about dialogue)
+* [[Weapons]]
+* [[Items]]
