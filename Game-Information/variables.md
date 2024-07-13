@@ -842,7 +842,7 @@ text when using an item in battle. item name comes immediately after
 
 ## 0296. "time"
 
-for the text in battles, eg. "Siffrin__ time__!" or "シフラン__のターン__！"
+for the text in battles, eg. "Siffrin<ins> time</ins>!" or "シフラン<ins>のターン</ins>！"
 
 | game language | value                   |
 | ------------- | ----------------------- |
