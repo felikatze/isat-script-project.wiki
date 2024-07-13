@@ -4,9 +4,9 @@ Here's an introduction on how to format like a pro!
 
 = Page Layout =
 
-The general page layout can be easily created by copying the 1template.html file into a new file. Don't forget to change the (displaytitle) at the top of the page to match the page's formal title. The text inbetween the <pre><title></pre> tags decides what text is displayed when somebody embeds a link to that page.
+The general page layout can be easily created by copying the 1template.html file into a new file. Don't forget to change the (displaytitle) at the top of the page to match the page's formal title. The text inbetween the <nowiki><title></nowiki> tags decides what text is displayed when somebody embeds a link to that page.
 
-All other content of a page should go inbetween the <pre><main></pre> tags.
+All other content of a page should go inbetween the <nowiki><main></nowiki> tags.
 
 = Main structure =
 
@@ -116,7 +116,7 @@ As for actual dialogue sections, it is perhaps best to demonstrate first.
 
 As you can see here, first is the heading (as should be obvious), followed by a link to the full page only in the case of compilation pages.
 
-=== Dialogue Div ====
+=== Dialogue Div ===
 
 Each chunk of dialogue is wrapped inside a div with the class "dialogue", which creates the white border around it, and sets the font to VCR OSD MONO.
 
