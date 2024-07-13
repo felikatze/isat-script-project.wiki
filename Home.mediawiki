@@ -2,7 +2,7 @@ Welcome to the isat-script-project wiki!
 
 = How Tos =
 
-* [[How To: Formatting|Formatting]]
+* [[How to do Formatting|Formatting]]
 * Dialogue choices & variations
 * You finished your page, what now? (RSS Feed updates & overviews)
 
