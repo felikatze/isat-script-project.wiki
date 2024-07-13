@@ -2,17 +2,17 @@ So, you want to make a script page. For script pages, we follow specific formatt
 
 Here's an introduction on how to format like a pro!
 
-# Page Layout
+= Page Layout =
 
 The general page layout can be easily created by copying the 1template.html file into a new file. Don't forget to change the (displaytitle) at the top of the page to match the page's formal title. The text inbetween the <pre><title></pre> tags decides what text is displayed when somebody embeds a link to that page.
 
 All other content of a page should go inbetween the <pre><main></pre> tags.
 
-# Main structure
+= Main structure =
 
-## Start
+== Start ==
 
-To start with, add the title to the top of the main section using a <pre><h1></pre> tag. This title should match whatever is set for the display title. Underneath that, give a short explanation of the page's contents. "All text relating to x room/event/story scene." is usually enough. Additionally, list which sources from the game 
+To start with, add the title to the top of the main section using a <nowiki><h1></nowiki> tag. This title should match whatever is set for the display title. Underneath that, give a short explanation of the page's contents. "All text relating to x room/event/story scene." is usually enough. Additionally, list which sources from the game 
 
 If this is a story or event page that compiles sections of different pages, make a list showing which pages it draws from with links to those pages. An example would be the Miraquest page under public/acts/act3-4/miraquest.html
 
@@ -37,7 +37,7 @@ The start of a page might look something like this:
 <br>
 </pre>
 
-## Headings & Index
+== Headings & Index ==
 
 Next, create an index. It's easiest to create an index after the fact - Lay out what sections you need in a page and create appropriate headings. In the case of story or event pages, headings are separated by scene, in room pages, headings are separated by interactable object.
 
@@ -69,11 +69,11 @@ Once all headings are completed, create an index by listing the headings in orde
 <br>
 </pre>
 
-## Separating sections
+== Separating sections ==
 
-As you may have noticed previously, all sections are separated by a horizontal line (<pre><hr></pre>) and a line break (<pre><br></pre>).
+As you may have noticed previously, all sections are separated by a horizontal line (<nowiki><hr></nowiki>) and a line break (<nowiki><br></nowiki>).
 
-## Actual dialogue
+== Actual dialogue ==
 
 As for actual dialogue sections, it is perhaps best to demonstrate first.
 
@@ -116,7 +116,7 @@ As for actual dialogue sections, it is perhaps best to demonstrate first.
 
 As you can see here, first is the heading (as should be obvious), followed by a link to the full page only in the case of compilation pages.
 
-### Dialogue Div
+=== Dialogue Div ====
 
 Each chunk of dialogue is wrapped inside a div with the class "dialogue", which creates the white border around it, and sets the font to VCR OSD MONO.
 
@@ -128,7 +128,7 @@ All dialogue goes here!
 </div>
 </pre>
 
-### Dialogue Line
+=== Dialogue Line ===
 
 Every individual line is in a p element with the class "dialogue line".
 
@@ -140,7 +140,7 @@ Dialogue here!
 
 If a line is just interal monologue, then that is all. If a line is spoken by a character, though...
 
-### Names & Expressions
+=== Names & Expressions ===
 
 Spoken dialogue follows the structure of head -> name -> expression. Expression may be omitted if not applicable. The name class bolds it, the expression class dims it, and makes it toggle-able.
 
