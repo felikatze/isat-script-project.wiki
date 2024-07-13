@@ -1,0 +1,21 @@
+Welcome to the isat-script-project wiki!
+
+= How Tos =
+
+* [[How To: Formatting|Formatting]]
+* Dialogue choices & variations
+* You finished your page, what now? (RSS Feed updates & overviews)
+
+= Understanding game files =
+'''These work on the presumption that you have these programs and files already.'''
+
+* Putting ISAT into an RPGmaker project
+* Looking at RPGmaker & JSON files
+* Switches and variables and conditions in-game
+* Testing scenes quickly via game editing
+
+= Resources =
+
+* Espanso, the best thing since sliced bread
+* VSC Live Server for page checking
+
