@@ -1,12 +1,15 @@
+__NOTOC__
+== Main ==
+
 * [[Home]]
 
-= How Tos =
+== How Tos ==
 
 * [[How to do formatting|Formatting]]
 
-= Understanding game files =
+== Understanding game files ==
 
-== Lists of things ==
+=== Lists of things ===
 
 * [[Variables]]
 * [[Switches]]
