@@ -9,9 +9,14 @@ Welcome to the isat-script-project wiki!
 = Understanding game files =
 '''These work on the presumption that you have these programs and files already.'''
 
+* [[Variables]]
+* [[Switches]]
+* [[Plugins]] (contains information on dialogue!)
+* [[Weapons]]
+* [[Items]]
+
 * Putting ISAT into an RPGmaker project
 * Looking at RPGmaker & JSON files
-* Switches and variables and conditions in-game
 * Testing scenes quickly via game editing
 
 = Resources =
