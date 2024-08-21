@@ -30,6 +30,20 @@ this is based on usage in the game. some of these have the potential to do more 
 | `\wave`       | makes text wave                                                          | `SRD_ShakingText`   |
 | `\resetshake` | reset text shake/wave                                                    | `SRD_ShakingText`   |
 
+## dialogue options
+
+*note: writing this from memory and not checking plugins for confirmation*
+
+the way dialogue options work is that sometimes, they'll have conditions built into them.
+
+![image id: a screenshot of RPG maker's code, reading the following: When "What will you do after?" <<v[1] > 0>>. end image id.](https://github.com/user-attachments/assets/cc5accf7-3e01-4e53-abc3-49be64182f6b)
+
+the stuff in the double angle brackets (here, `<<v[1] > 0>>`) is a boolean. if it evaluates to true, the dialogue option will NOT be shown. if it evaluates to false, it will be shown.
+
+v[n] is referring to a variable. you can find the list of variables [here](https://github.com/felikatze/isat-script-project/wiki/Variables).
+
+for example, `<<v[1] > 0>>` means "show this dialogue option if it is not loop 0".
+
 ## macros
 
 macros are defined in `YEP_X_MessageMacros1`
@@ -177,7 +191,7 @@ general kid voice (changes pitch to 130)
 
 evaluates to `\bustClear[0,0]\lspi[100]\lson`
 
-general woman voice (chanes pitch to 100)
+general woman voice (changes pitch to 100)
 
 - clear dialogue sprite (`\bustClear[0,0]`)
 - change letter sounds pitch to 100 (`\lspi[100]`)
@@ -187,7 +201,7 @@ general woman voice (chanes pitch to 100)
 
 evaluates to `\bustClear[0,0]\lspi[60]\lson`
 
-general man voice (chanes pitch to 60)
+general man voice (changes pitch to 60)
 
 - clear dialogue sprite (`\bustClear[0,0]`)
 - change letter sounds pitch to 60 (`\lspi[60]`)
@@ -197,7 +211,7 @@ general man voice (chanes pitch to 60)
 
 evaluates to `\bustClear[0,0]\lspi[90]\lson`
 
-general nonbinary voice (chanes pitch to 90)
+general nonbinary voice (changes pitch to 90)
 
 - clear dialogue sprite (`\bustClear[0,0]`)
 - change letter sounds pitch to 90 (`\lspi[90]`)
