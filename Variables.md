@@ -21,6 +21,8 @@ random number. rerolled whenever needed
 
 # 0004. Enemy Troop ID
 
+the last enemy you fought.
+
 | value  | meaning                                                |
 | ------ | ------------------------------------------------------ |
 | 1      | TRISTESSE                                              |
@@ -38,7 +40,7 @@ random number. rerolled whenever needed
 | 14     | BOURDON, SCISSORS HAND x2, PAPER HAND x2, ROCK HAND x2 |
 | 15     | DÉTRESSE                                               |
 | 666    | MAL DU PAYS                                            |
-| 121212 | FRIENDS                                                |
+| 121212 | FRIENDS                                                | <!-- missed opportunity to do 143 here -->
 | 363636 | LOOP                                                   | 
 
 # 0005. Item ID
@@ -51,25 +53,26 @@ random number. rerolled whenever needed
 
 # 0009. LOOP\<\<fakeloop\# CanBeSeen\>\>
 
-number of fake loops, added onto the number of real loops.
+number of fake loops, added onto the number of real loops. this is the number shown to the player, whenever the number of loops are mentioned. (eg. "Loop X" when a new loop starts, in the save menu...) <!-- actually are there any other examples? -->
 for every loop, at least 1 is added to this variable, making it equal to or greater than the number of real loops. the amount added is determined by variable **#0377. FakeLoopAdded**. <!-- note: link this properly later -->
-this is the number shown to the player, whenever the number of loops are mentioned.
 
-this is how the game determines this variable's count:
+this is how the game determines this variable's count, simplified and in pseudocode:
 
-| conditions                    | value        |
-| ----------------------------- | ------------ |
-| switch SpecialMilestone is ON | +1           |
-| memory of self                | +1           |
-| acts 1 and 2                  | +1           |
-| act 3                         | random +1..3 |
-| act 4                         | random +1..5 | 
+```py
+at the start of a new loop:
+  if (switch SpecialMilestone is ON) or (memory of self is equipped) or (act == 1) or (act == 2):
+    this variable += 1
+  else if (act == 3):
+    this variable += random number between 1 and 3 (inclusive)
+  else if (act == 4):
+    this variable += random number between 1 and 5 (inclusive)
+```
 
 # 0010. Self Var EventCheck_0
 
 # 0011. SiffrinDialogue
 
-determines siffrin's dialogue when he can only say one thing but it uses a choice box. checks the language and sets the value accordingly.
+determines siffrin's internal dialogue when there is some alongside their external dialogue. checks the language and sets the value accordingly.
 
 # 0012. EnemyMap\#
 
@@ -81,8 +84,8 @@ determines siffrin's dialogue when he can only say one thing but it uses a choic
 
 | game language | value                                                                                                         |
 | ------------- | ------------------------------------------------------------------------------------------------------------- |
-| english       | <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code> |
-| japanese      | ` `                                                                                                           |
+| english       | <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code> | <!-- they're actually just a bunch of spaces, not non-breaking spaces -->
+| japanese      | ` ` <!-- a regular space -->                                                                                  |
 
 # 0016. Self Var_EventCheck_1
 
@@ -102,7 +105,7 @@ amount of your party you've talked to this loop in dormont
 
 ## 0023. TreeWish
 
-which wish you chose at the start of the game. used when referencing it later on to determine dialogue
+which wish you chose at the start of the game. used when referencing it later on to determine dialogue, but that's it
 
 | value | meaning          |
 | ----- | ---------------- |
@@ -112,6 +115,8 @@ which wish you chose at the start of the game. used when referencing it later on
 | 4     | bonnie's wish    |
 
 ## 0024. !!!Kingquest
+
+where you are in regards to kingquest.
 
 | value | trigger                                              | 
 | ----- | ---------------------------------------------------- |
@@ -137,20 +142,24 @@ which wish you chose at the start of the game. used when referencing it later on
 
 ## 0027. !!!LoopQuest
 
-| value       | trigger                                                                                                              | 
-| ----------- | -------------------------------------------------------------------------------------------------------------------- |
-| 1           | talk to loop for the first time in act 3                                                                             |
-| 2<br>3<br>4 | ask the king intro questions<br>read craftonomy book<br>talk to head housemaiden first time after starting loopquest |
-| 5           | read craftonomy book after talking to head housemaiden, wake up in meadow after talking to head housemaiden          |
-| 6           | loop asks to hang out                                                                                                |
-| 7           | hang out with loop                                                                                                   |
-| 8           | read journal with a star on the cover (king room)                                                                    |
-| 9           | talk to loop after reading that book                                                                                 |
-| 10          | read storage room book                                                                                               |
-| 11          | read book in secret library                                                                                          |
-| 12          | look at wish spreadsheet after asking about dormont's wishes                                                         |
-| 13          | talk to loop                                                                                                         |
-| 14          | start act 5                                                                                                          |
+where you are in regards to loopquest.
+
+| value        | trigger                                                                                                              | 
+| ------------ | -------------------------------------------------------------------------------------------------------------------- |
+| 1            | talk to loop for the first time in act 3                                                                             |
+| 2<br>3<br>4* | ask the king intro questions<br>read craftonomy book<br>talk to head housemaiden first time after starting loopquest |
+| 5            | read craftonomy book after talking to head housemaiden, wake up in meadow after talking to head housemaiden          |
+| 6            | loop asks to hang out                                                                                                |
+| 7            | hang out with loop                                                                                                   |
+| 8            | read journal with a star on the cover (king room)                                                                    |
+| 9            | talk to loop after reading that book                                                                                 |
+| 10           | read storage room book                                                                                               |
+| 11           | read book in secret library                                                                                          |
+| 12           | look at wish spreadsheet after asking about dormont's wishes                                                         |
+| 13           | talk to loop                                                                                                         |
+| 14           | start act 5                                                                                                          |
+
+\* can happen in any order
 
 ###### 0028.
 
@@ -400,7 +409,7 @@ determines the picture on the title screen.
 
 <!-- note: be more specific in the table -->
 
-| value | trigger     | technical trigger |
+| value | trigger     | technical trigger                           |
 | ----- | ----------- | ------------------------------------------- |
 | 1     | start act 1 | common event **0009: StartingGameSwitches** |
 | 2     | start act 2 |
@@ -535,9 +544,15 @@ number of turns that have passed (0-indexed? 1-indexed?)
 
 ### 0184. IsaEXP_F1S
 
+the maximum amount of experience saved for isabeau at the start of floor 1. experience is set to this when looping back to this location.
+
 ### 0185. MiraEXP_F1S
 
+the maximum amount of experience saved for mirabelle at the start of floor 1. experience is set to this when looping back to this location.
+
 ### 0186. OdileEXP_F1S
+
+the maximum amount of experience saved for odile at the start of floor 1. experience is set to this when looping back to this location.
 
 ###### 0187.
 
@@ -555,9 +570,15 @@ number of turns that have passed (0-indexed? 1-indexed?)
 
 ### 0194. IsaEXP_F1D
 
+the maximum amount of experience saved for isabeau at the end of floor 1. experience is set to this when looping back to this location.
+
 ### 0195. MiraEXP_F1D
 
+the maximum amount of experience saved for mirabelle at the end of floor 1. experience is set to this when looping back to this location.
+
 ### 0196. OdileEXP_F1D
+
+the maximum amount of experience saved for odile at the end of floor 1. experience is set to this when looping back to this location.
 
 ###### 0197.
 
@@ -573,9 +594,15 @@ number of turns that have passed (0-indexed? 1-indexed?)
 
 ### 0203. IsaEXP_F2S
 
+the maximum amount of experience saved for isabeau at the start of floor 2. experience is set to this when looping back to this location.
+
 ### 0204. MiraEXP_F2S
 
+the maximum amount of experience saved for mirabelle at the start of floor 2. experience is set to this when looping back to this location.
+
 ### 0205. OdileEXP_F2S
+
+the maximum amount of experience saved for odile at the start of floor 2. experience is set to this when looping back to this location.
 
 ###### 0206.
 
@@ -593,9 +620,15 @@ number of turns that have passed (0-indexed? 1-indexed?)
 
 ### 0213. IsaEXP_F2D
 
+the maximum amount of experience saved for isabeau at the end of floor 2. experience is set to this when looping back to this location.
+
 ### 0214. MiraEXP_F2D
 
+the maximum amount of experience saved for mirabelle at the end of floor 2. experience is set to this when looping back to this location.
+
 ### 0215. OdileEXP_F2D
+
+the maximum amount of experience saved for odile at the end of floor 2. experience is set to this when looping back to this location.
 
 ###### 0216.
 
@@ -613,9 +646,15 @@ number of turns that have passed (0-indexed? 1-indexed?)
 
 ### 0223. IsaEXP_F3S
 
+the maximum amount of experience saved for isabeau at the start of floor 3. experience is set to this when looping back to this location.
+
 ### 0224. MiraEXP_F3S
 
+the maximum amount of experience saved for mirabelle at the start of floor 3. experience is set to this when looping back to this location.
+
 ### 0225. OdileEXP_F3S
+
+the maximum amount of experience saved for odile at the start of floor 3. experience is set to this when looping back to this location.
 
 ###### 0226.
 
@@ -633,9 +672,15 @@ number of turns that have passed (0-indexed? 1-indexed?)
 
 ### 0233. IsaEXP_F3D
 
+the maximum amount of experience saved for isabeau at the end of floor 3. experience is set to this when looping back to this location.
+
 ### 0234. MiraEXP_F3D
 
+the maximum amount of experience saved for mirabelle at the end of floor 3. experience is set to this when looping back to this location.
+
 ### 0235. OdileEXP_F3D
+
+the maximum amount of experience saved for odile at the end of floor 3. experience is set to this when looping back to this location.
 
 ###### 0236.
 
@@ -653,9 +698,15 @@ number of turns that have passed (0-indexed? 1-indexed?)
 
 ### 0243. IsaEXP_FK
 
+the maximum amount of experience saved for isabeau at the start of the king's floor. experience is set to this when looping back to this location.
+
 ### 0244. MiraEXP_FK
 
+the maximum amount of experience saved for mirabelle at the start of the king's floor. experience is set to this when looping back to this location.
+
 ### 0245. OdileEXP_FK
+
+the maximum amount of experience saved for odile at the start of the king's floor. experience is set to this when looping back to this location.
 
 ###### 0246.
 
@@ -665,13 +716,23 @@ number of turns that have passed (0-indexed? 1-indexed?)
 
 ### 0249. IsaEXP_CURRENT
 
+isabeau's current experience.
+
 ### 0250. SifEXP_CURRENT
+
+siffrin's current experience.
 
 ### 0251. MiraEXP_CURRENT
 
+mirabelle's current experience.
+
 ### 0252. IsaEXP_CURRENT
 
+isabeau's current experience. (again??)
+
 ### 0253. OdileEXP_CURRENT
+
+odile's current experience.
 
 ###### 0254.
 
@@ -691,21 +752,39 @@ number of turns that have passed (0-indexed? 1-indexed?)
 
 ## 0262. SifLevel
 
+siffrin's current level.
+
 ## 0263. MiraLevel
+
+mirabelle's current level.
 
 ## 0264. IsaLevel
 
+isabeau's current level.
+
 ## 0265. OdileLevel
+
+odile's current level.
 
 ## 0266. BonnieLevel
 
+bonnie's current level.
+
 ## 0267. SifExpNextLvl
+
+the amount of experience siffrin needs to level up. 0 when there is no next level.
 
 ## 0268. MiraExpNextLvl
 
+the amount of experience mirabelle needs to level up. 0 when there is no next level.
+
 ## 0269. IsaExpNextLvl
 
+the amount of experience isabeau needs to level up. 0 when there is no next level.
+
 ## 0270. OdileExpNextLvl
+
+the amount of experience odile needs to level up. 0 when there is no next level.
 
 ## 0271. Jackpot_imgX
 
@@ -742,8 +821,8 @@ text for the silver coin in the menu
 
 ## 0283. friend/ally
 
-changes how the party is addressed in sentences, usually in skill descriptions.
-references the act, and then variable **#0357. friend ally family** <!-- note: link this properly later -->
+changes how the party is addressed in sentences, usually in skill descriptions. v357 is checked in common event **0054. !!!TEXT VARIABLES** and this variable is set accordingly.
+first checks if the act is 5, and if it isn't, checks the value of variable **#0357. friend ally family**. <!-- note: link this properly later -->
 
 | reference | value         |
 | --------- | ------------- |
@@ -754,8 +833,8 @@ references the act, and then variable **#0357. friend ally family** <!-- note: l
 
 ## 0284. friends/allies
 
-changes how the party is addressed in sentences, usually in skill descriptions.
-references the act, and then variable **#0357. friend ally family** <!-- note: link this properly later -->
+changes how the party is addressed in sentences, usually in skill descriptions. v357 is checked in common event **0054. !!!TEXT VARIABLES** and this variable is set accordingly.
+first checks if the act is 5, and if it isn't, checks the value of variable **#0357. friend ally family**. <!-- note: link this properly later -->
 
 | reference | value          |
 | --------- | -------------- |
@@ -766,8 +845,8 @@ references the act, and then variable **#0357. friend ally family** <!-- note: l
 
 ## 0285. a friend/an ally
 
-changes how the party is addressed in sentences, usually in skill descriptions.
-references the act, and then variable **#0357. friend ally family** <!-- note: link this properly later -->
+changes how the party is addressed in sentences, usually in skill descriptions. v357 is checked in common event **0054. !!!TEXT VARIABLES** and this variable is set accordingly.
+first checks if the act is 5, and if it isn't, checks the value of variable **#0357. friend ally family**. <!-- note: link this properly later -->
 
 | reference | value           |
 | --------- | --------------- |
@@ -778,7 +857,7 @@ references the act, and then variable **#0357. friend ally family** <!-- note: l
 
 ## 0286. !\\.
 
-changes between ending sentences with "!" or "." depending on the act.
+determines whether sentences certain are ended with "!" or "." depending on the act. status is checked in common event **0054. !!!TEXT VARIABLES** and this variable is set accordingly.
 
 | act | value |
 | --- | ----- |
@@ -787,7 +866,7 @@ changes between ending sentences with "!" or "." depending on the act.
 
 ## 0287. ReminderNote
 
-text for the reminder note in the menu
+text for the reminder note in the menu. status is checked in common event **0054. !!!TEXT VARIABLES** and this variable is set accordingly.
 
 | loop | value                                                                                         |
 | ---- | --------------------------------------------------------------------------------------------- |
@@ -797,13 +876,20 @@ text for the reminder note in the menu
 
 ## 0288. Key 3-4
 
+text for the key found at the start of floor 3. status is checked in common event **0054. !!!TEXT VARIABLES** and this variable is set accordingly.
+
+| value at time of check | new value after check                                                            |
+| ---------------------- | -------------------------------------------------------------------------------- |
+| 0                      | A key adorned with a keychain shaped like a mask. It doesn't have an expression. |
+| 1                      | A useless key. Can't be used on the gate.                                        |
+
 ## 0289. TarotCard
 
-text for the drawn card in the menu
+text for the drawn card in the menu. status is checked in common event **0054. !!!TEXT VARIABLES** and this variable is set accordingly.
 
 ## 0290. Snacks
 
-text for the eternal snacks in the menu. references the switch **0289. RE_ateeternalsnacks** <!-- note: link this properly later, when the switches page exists -->
+text for the eternal snacks in the menu. references the switch **0289. RE_ateeternalsnacks**. status is checked in common event **0054. !!!TEXT VARIABLES** and this variable is set accordingly.
 
 | switch     | value                                     |
 | ---------- | ----------------------------------------- |
@@ -812,7 +898,7 @@ text for the eternal snacks in the menu. references the switch **0289. RE_ateete
 
 ## 0291. MemoryOfSkirmish
 
-text for the memory of skirmish in the menu
+text for the memory of skirmish in the menu. status is checked in common event **0054. !!!TEXT VARIABLES** and this variable is set accordingly.
 
 | act | value                           |
 | --- | ------------------------------- |
@@ -822,7 +908,7 @@ text for the memory of skirmish in the menu
 
 ## 0292. GiftFormirabelle
 
-text for the fanmail in the menu. references the switch **0056. QQQ_OpenedMirabellesGift_TL** <!-- note: link this properly later, when the switches page exists -->
+text for the fanmail in the menu. references the switch **0056. QQQ_OpenedMirabellesGift_TL**. status is checked in common event **0054. !!!TEXT VARIABLES** and this variable is set accordingly.
 
 | switch    | value                                             |
 | --------- | ------------------------------------------------- |
@@ -831,7 +917,7 @@ text for the fanmail in the menu. references the switch **0056. QQQ_OpenedMirabe
 
 ## 0294. UseItem
 
-text when using an item in battle. item name comes immediately after
+text when using an item in battle. item name comes immediately after. status is checked in common event **0054. !!!TEXT VARIABLES** and this variable is set accordingly.
 
 | act | value                   |
 | --- | ----------------------- |
@@ -842,16 +928,16 @@ text when using an item in battle. item name comes immediately after
 
 ## 0296. "time"
 
-for the text in battles, eg. "Siffrin<ins> time</ins>!" or "シフラン<ins>のターン</ins>！"
+for the text in battles, eg. "Siffrin<ins> time</ins>!" or "シフラン<ins>のターン</ins>！". status is checked in common event **0054. !!!TEXT VARIABLES** and this variable is set accordingly.
 
 | game language | value                   |
 | ------------- | ----------------------- |
-| english       | <code>&nbsp;time</code> |
-| japanese      | `のターン`              |
+| english       | <code>&nbsp;time</code> | <!-- actually a regular space, not a non-breaking one -->
+| japanese      | `のターン`               |
 
 ## 0297. "mirabelle"
 
-used in name boxes
+used in name boxes. status is checked in common event **0054. !!!TEXT VARIABLES** and this variable is set accordingly.
 
 | game language | value       |
 | ------------- | ----------- |
@@ -860,7 +946,7 @@ used in name boxes
 
 ## 0298. "isabeau"
 
-used in name boxes
+used in name boxes. status is checked in common event **0054. !!!TEXT VARIABLES** and this variable is set accordingly.
 
 | game language | value       |
 | ------------- | ----------- |
@@ -869,7 +955,7 @@ used in name boxes
 
 ## 0299. "odile"
 
-used in name boxes
+used in name boxes. status is checked in common event **0054. !!!TEXT VARIABLES** and this variable is set accordingly.
 
 | game language | value         |
 | ------------- | ------------- |
@@ -878,7 +964,7 @@ used in name boxes
 
 ## 0300. "bonnie"
 
-used in name boxes
+used in name boxes. status is checked in common event **0054. !!!TEXT VARIABLES** and this variable is set accordingly.
 
 | game language | value       |
 | ------------- | ----------- |
@@ -1017,13 +1103,17 @@ number of ghosts you've seen in all loops.
 
 ## 0342. FireflyIsa
 
+whether or not you've joked about there being a firefly in the favor tree with isabeau.
+
 ## 0343. FinishedAct2_AL
+
+whether or not you've finished act 2.
 
 ## 0344. ReadtheColorBook \#
 
 ## 0345. EnemyDistract
 
-the action text of enemies when they do nothing for a turn
+the action text of enemies when they do nothing for a turn.
 
 ## 0346. LoopWhatToDoAct2
 
@@ -1041,7 +1131,11 @@ number of times you've bumped into the counter in the kitchen
 
 ## 0351. Country_Saidit_AL
 
+the number of times you tried to say the country's name in kingquest.
+
 ## 0352. Country_Didn'tSayit_AL
+
+the number of times you didn't try to say the country's name in kingquest.
 
 ## 0353. GotToTheEnd#times
 
@@ -1053,20 +1147,19 @@ number of times you've bumped into the counter in the kitchen
 
 ## 0357. friend ally family
 
-determines which term is used for variables **#0283. friend/ally**, **#0284. friends/allies**, and **#0357. friend ally family**. <!-- note: link these properly later -->
+determines which term is used for variables **#0283. friend/ally**, **#0284. friends/allies**, and **#0357. friend ally family**. takes effect when common event **0054: !!!TEXT VARIABLES** is run.
 
 | value      | trigger                                                    | 
 | ---------- | ---------------------------------------------------------- |
 | 0 (friend) | start of game                                              |
 | 1 (ally)   | first time event **037:FLOOR 2, START > 001:Event** is run |
 | 2 (family) | friendquest variant of event **023:THE KING > 008:Event**  |
-<!-- note: link these properly later -->
 <!-- XXX:MAP > XXX:EVENT -->
 
 
 ## 0358. memoryofvictory
 
-text for the memory of victory in the menu
+text for the memory of victory in the menu. status is checked in common event **0054. !!!TEXT VARIABLES** and this variable is set accordingly.
 
 | act | value                                            |
 | --- | ------------------------------------------------ |
@@ -1075,7 +1168,7 @@ text for the memory of victory in the menu
 
 ## 0359. keyknife description
 
-changes the description of the keyknife/knifekey depending on whether or not it's sharpened
+changes the description of the keyknife/knifekey depending on whether or not it's sharpened. status is checked in common event **0054. !!!TEXT VARIABLES** and this variable is set accordingly.
 
 | item     | value                                                                          |
 | -------- | ------------------------------------------------------------------------------ |
@@ -1122,13 +1215,13 @@ the name of the key the game wants to refer to in a tutorial, according to your 
 
 number of fake loops added in a given loop. randomly rerolled at the start of each loop, so long as it's beyond act 2 and siffrin does not have memory of self equipped.
 
-see **#0009. LOOP\<\<fakeloop CanBeSeen\>\>** for more information. <!-- note: link this properly later -->
+see **#0009. LOOP\<\<fakeloop CanBeSeen\>\>** for more information.
 
 ## 0378. Turn#(Act5)
 
 ## 0379. MiraProfile
 
-changes the text in mirabelle's profile depending on the information you have about the change god. references the switch **RE_changeMiraProfile** <!-- note: link this properly later, when the switches page exists -->
+changes the text in mirabelle's profile depending on the information you have about the change god. references the switch **RE_changeMiraProfile**. status is checked in common event **0054. !!!TEXT VARIABLES** and this variable is set accordingly.
 
 | switch | value                                                                                  |
 | ------ | -------------------------------------------------------------------------------------- |
@@ -1163,13 +1256,13 @@ changes the text in mirabelle's profile depending on the information you have ab
 
 ## 0393. CraftSmells
 
-(yes there's two of these)
+(yes there's two of these for some reason)
 
 ## 0394. IsaJoke_AL
 
 ## 0395. CraftSmells
 
-(yes there's two of these)
+(yes there's two of these for some reason)
 
 ## 0396. LoopFlower
 
