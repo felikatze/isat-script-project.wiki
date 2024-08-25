@@ -144,22 +144,22 @@ where you are in regards to kingquest.
 
 where you are in regards to loopquest.
 
-| value        | trigger                                                                                                              | 
-| ------------ | -------------------------------------------------------------------------------------------------------------------- |
-| 1            | talk to loop for the first time in act 3                                                                             |
-| 2<br>3<br>4* | ask the king intro questions<br>read craftonomy book<br>talk to head housemaiden first time after starting loopquest |
-| 5            | read craftonomy book after talking to head housemaiden, wake up in meadow after talking to head housemaiden          |
-| 6            | loop asks to hang out                                                                                                |
-| 7            | hang out with loop                                                                                                   |
-| 8            | read journal with a star on the cover (king room)                                                                    |
-| 9            | talk to loop after reading that book                                                                                 |
-| 10           | read storage room book                                                                                               |
-| 11           | read book in secret library                                                                                          |
-| 12           | look at wish spreadsheet after asking about dormont's wishes                                                         |
-| 13           | talk to loop                                                                                                         |
-| 14           | start act 5                                                                                                          |
+| value        | trigger                                                                                                              | technical trigger |
+| ------------ | -------------------------------------------------------------------------------------------------------------------- | --- |
+| 1            | talk to loop for the first time in act 3                                                                             | |
+| 2<br>3<br>4* | ask the king intro questions<br>read craftonomy book<br>talk to head housemaiden first time after starting loopquest | |
+| 5            | read craftonomy book after talking to head housemaiden, wake up in meadow after talking to head housemaiden          | |
+| 6            | loop asks to hang out                                                                                                | |
+| 7            | hang out with loop                                                                                                   | |
+| 8            | read journal with a star on the cover (king room)                                                                    | |
+| 9            | talk to loop after reading that book                                                                                 | |
+| 10           | read storage room book                                                                                               | |
+| 11           | read book in secret library                                                                                          | |
+| 12           | look at wish spreadsheet after asking about dormont's wishes                                                         | |
+| 13           | talk to loop                                                                                                         | |
+| 14           | talk to the head housemaiden about wish craft                                                                        | map 020:LastRoom > event 001:HeadHousemaiden > tab 6 |
 
-\* can happen in any order
+\* these three can happen in any order
 
 ###### 0028.
 
@@ -409,14 +409,14 @@ determines the picture on the title screen.
 
 <!-- note: be more specific in the table -->
 
-| value | trigger     | technical trigger                           |
-| ----- | ----------- | ------------------------------------------- |
-| 1     | start act 1 | common event **0009: StartingGameSwitches** |
+| value | trigger     | technical trigger                                     |
+| ----- | ----------- | ----------------------------------------------------- |
+| 1     | start act 1 | common event **0009: StartingGameSwitches**           |
 | 2     | start act 2 |
 | 3     | start act 3 |
 | 4     | start act 4 |
-| 5     | start act 5 |
-| 6     | start act 6 | map **053:EPILOGUE** > event **006:Event**  |
+| 5     | start act 5 | variable **#0027. !!!LoopQuest = 14** at loop's start |
+| 6     | start act 6 | map **053:EPILOGUE** > event **006:Event**            |
 
 ## 0128. MemoriesOwned\#
 
