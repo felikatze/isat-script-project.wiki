@@ -1079,6 +1079,8 @@ number of ghosts you've seen in this loop.
 
 ## 0333. TriedKillingFriend_AL
 
+number of times you've tried using your dagger on a friend.
+
 ## 0334. LoopDaggerConvo
 
 ## 0335. PillarCount_AL
