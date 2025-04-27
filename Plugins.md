@@ -42,7 +42,7 @@ the stuff in the double angle brackets (here, `<<v[1] > 0>>`) is a boolean. if i
 
 v[n] is referring to a variable. you can find the list of variables [here](https://github.com/felikatze/isat-script-project/wiki/Variables).
 
-for example, `<<v[1] > 0>>` means "show this dialogue option if it is not loop 0".
+for example, `<<v[1] > 0>>` means "show this dialogue option if it is loop 0 (if the current loop number is not greater than 0)".
 
 ## macros
 
